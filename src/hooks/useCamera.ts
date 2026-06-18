@@ -23,19 +23,20 @@ export const useCamera = () => {
   }, []);
 
   const stopCamera = useCallback(() => {
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-      setStream(null);
-    }
-  }, [stream]);
+    setStream(prevStream => {
+      if (prevStream) {
+        prevStream.getTracks().forEach(track => track.stop());
+      }
+      return null;
+    });
+  }, []);
 
-  const capturePhoto = useCallback(() => {
+  const capturePhoto = useCallback((filterType: string = 'vintage') => {
     if (videoRef.current) {
-      // Provide simple haptic if available
       if (navigator.vibrate) {
         navigator.vibrate(50);
       }
-      return applyVintageFilter(videoRef.current);
+      return applyVintageFilter(videoRef.current, filterType);
     }
     return null;
   }, []);
@@ -46,5 +47,5 @@ export const useCamera = () => {
     };
   }, [stopCamera]);
 
-  return { startCamera, stopCamera, capturePhoto, videoRef, error, isRunning: !!stream };
+  return { startCamera, stopCamera, capturePhoto, videoRef, error, isRunning: !!stream, stream };
 };
