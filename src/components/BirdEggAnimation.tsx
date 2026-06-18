@@ -10,7 +10,7 @@ interface BirdEggAnimationProps {
 
 type Stage = 'polaroid' | 'flower' | 'egg';
 
-export const BirdEggAnimation: React.FC<BirdEggAnimationProps> = ({ id, imageSrc, onComplete }) => {
+export const BirdEggAnimation: React.FC<BirdEggAnimationProps> = ({ imageSrc, onComplete }) => {
   const controls = useAnimation();
   const [stage, setStage] = useState<Stage>('polaroid');
 

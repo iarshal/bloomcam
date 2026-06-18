@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { MagicalNotch } from './components/MagicalNotch';
 import { Polaroid } from './components/Polaroid';

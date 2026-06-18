@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, useSpring } from 'framer-motion';
 import { Download, Check } from 'lucide-react';
 import { audioManager } from '../utils/AudioManager';
 
@@ -22,7 +22,6 @@ const fortunes = [
 
 export const Polaroid: React.FC<PolaroidProps> = ({ id, imageSrc, isAlbumMode = false, isIncinerating = false, onDone }) => {
   const [developmentProgress, setDevelopmentProgress] = useState(isAlbumMode ? 1 : 0);
-  const [isDeveloped, setIsDeveloped] = useState(isAlbumMode);
   const [downloaded, setDownloaded] = useState(false);
   const [fortune] = useState(() => fortunes[Math.floor(Math.random() * fortunes.length)]);
   const [displayedFortune, setDisplayedFortune] = useState("");
@@ -56,7 +55,6 @@ export const Polaroid: React.FC<PolaroidProps> = ({ id, imageSrc, isAlbumMode = 
     let animationId: number;
 
     const triggerComplete = () => {
-      setIsDeveloped(true);
       audioManager.playSparkle();
 
       setTimeout(() => {
